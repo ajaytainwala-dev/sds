@@ -23,6 +23,9 @@ const nextConfig: NextConfig = {
   basePath: basePath,
   assetPrefix: basePath ? `${basePath}/` : undefined,
   trailingSlash: isStaticExport,
+  experimental: {
+    agentUpgrade: "security",
+  },
   turbopack: {
     rules: {
       "*.css": {
