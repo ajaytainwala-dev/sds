@@ -3,15 +3,40 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getGeneralWhatsAppUrl } from "@/lib/whatsapp";
-import { Menu, X, Phone, MessageSquare, Car, MapPin, ChevronRight } from "lucide-react";
+import {
+  Menu,
+  X,
+  Phone,
+  MessageSquare,
+  Car,
+  MapPin,
+  ChevronRight,
+  ChevronDown,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const NAV_LINKS = [
+type NavItem = {
+  label: string;
+  href: string;
+  items?: NavItem[];
+};
+
+const NAV_LINKS: NavItem[] = [
   { label: "Home", href: "#hero" },
   { label: "About", href: "#about" },
-  { label: "Courses", href: "#courses" },
+  {
+    label: "Courses",
+    href: "#courses",
+    items: [
+      { label: "Complete Car Driving (4-Wheeler)", href: "#courses" },
+      { label: "Two-Wheeler Training", href: "#courses" },
+      { label: "Confidence & Refresher Course", href: "#courses" },
+      { label: "RTO Licence Assistance", href: "#courses" },
+    ],
+  },
   { label: "Fees", href: "#fees" },
   { label: "Why Us", href: "#why-us" },
   { label: "Gallery", href: "#gallery" },
@@ -19,24 +44,310 @@ const NAV_LINKS = [
   { label: "Contact", href: "#contact" },
 ];
 
+/* ------------------------------------------------------------------ */
+/* Desktop link                                                       */
+/* ------------------------------------------------------------------ */
+function DesktopLink({ item, isActive }: { item: NavItem; isActive: boolean }) {
+  return (
+    <Link
+      href={item.href}
+      className={cn(
+        "px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200",
+        isActive
+          ? "text-[#18181B] bg-[#FEF9C3] shadow-xs"
+          : "text-[#52525B] hover:text-[#18181B] hover:bg-[#F3F4F6]"
+      )}
+    >
+      {item.label}
+    </Link>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Desktop dropdown item                                              */
+/* ------------------------------------------------------------------ */
+function DesktopDropdownItem({ item }: { item: NavItem }) {
+  return (
+    <a
+      href={item.href}
+      className="flex items-center justify-between px-4 py-2.5 text-sm text-[#52525B] hover:bg-[#FEF9C3] hover:text-[#18181B] transition-colors"
+    >
+      <span>{item.label}</span>
+    </a>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Desktop dropdown (hover-triggered)                                 */
+/* ------------------------------------------------------------------ */
+function DesktopDropdown({ item }: { item: NavItem }) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div
+      className="relative inline-block"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
+      <Link
+        href={item.href}
+        className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-[#52525B] hover:text-[#18181B] hover:bg-[#F3F4F6] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAB308]"
+        onMouseEnter={() => setOpen(true)}
+        onMouseLeave={() => setOpen(false)}
+      >
+        {item.label}
+        <ChevronDown className="h-3.5 w-3.5 text-[#71717A] shrink-0 transition-transform duration-200" />
+      </Link>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: -6, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -6, scale: 0.98 }}
+            transition={{ duration: 0.15 }}
+            className="absolute top-full left-0 z-50 mt-1.5 w-[220px] rounded-xl border border-[#E4E4E7] bg-white shadow-xl py-2"
+          >
+            {item.items?.map((sub) => (
+              <DesktopDropdownItem key={sub.href} item={sub} />
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Call button                                                        */
+/* ------------------------------------------------------------------ */
+function CallButton({ variant = "desktop" }: { variant?: "desktop" | "mobile" }) {
+  return (
+    <a
+      href={`tel:${SITE_CONFIG.contact.phoneClean}`}
+      className={cn(
+        "inline-flex items-center gap-2 rounded-xl text-sm transition-all duration-200 shadow-2xs",
+        variant === "desktop"
+          ? "px-3.5 py-2 font-semibold text-[#18181B] bg-white border border-[#E4E4E7] hover:border-[#D4D4D8] hover:bg-[#F4F4F5]"
+          : "w-full py-3 px-4 font-bold text-[#18181B] bg-[#FAFAF7] border border-[#E4E4E7] hover:bg-[#F4F4F5]"
+      )}
+    >
+      <Phone className="h-4 w-4 text-[#CA8A04]" />
+      <span className="xl:hidden">Call</span>
+      <span className="hidden xl:inline">{SITE_CONFIG.contact.phone}</span>
+    </a>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* WhatsApp button                                                    */
+/* ------------------------------------------------------------------ */
+function WhatsAppButton({ variant = "desktop" }: { variant?: "desktop" | "mobile" }) {
+  return (
+    <a
+      href={getGeneralWhatsAppUrl()}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cn(
+        "inline-flex items-center gap-2 rounded-xl text-sm transition-all duration-200 transform active:scale-95 shadow-xs",
+        variant === "desktop"
+          ? "px-4 py-2 font-bold text-[#18181B] bg-[#FACC15] hover:bg-[#EAB308] hover:shadow-sm"
+          : "w-full py-3 px-4 justify-center font-bold text-white bg-[#25D366] hover:bg-[#20bd5a]"
+      )}
+    >
+      <MessageSquare className="h-4 w-4 fill-current" />
+      <span className="xl:hidden">WhatsApp</span>
+      <span className="hidden xl:inline">WhatsApp</span>
+    </a>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Mobile accordion item                                              */
+/* ------------------------------------------------------------------ */
+function MobileAccordionItem({
+  item,
+  isOpen,
+  onToggle,
+}: {
+  item: NavItem;
+  isOpen: boolean;
+  onToggle: () => void;
+}) {
+  const hasChildren = Boolean(item.items?.length);
+
+  return (
+    <div key={item.href}>
+      <button
+        onClick={onToggle}
+        disabled={!hasChildren}
+        className={cn(
+          "flex w-full items-center justify-between px-3 py-3 rounded-xl text-sm font-semibold transition-colors",
+          "text-[#3F3F46] hover:text-[#18181B] hover:bg-[#FEF9C3] active:bg-[#FEF08A]"
+        )}
+      >
+        <span>{item.label}</span>
+        {hasChildren && (
+          <ChevronDown
+            className={cn("h-4 w-4 text-[#71717A] shrink-0 transition-transform duration-200", isOpen && "rotate-180")}
+          />
+        )}
+      </button>
+
+      {hasChildren && isOpen && (
+        <motion.div
+          layout
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: "auto" }}
+          exit={{ opacity: 0, height: 0 }}
+          className="ml-2 space-y-0.5 border-l-2 border-[#FACC15] pl-3"
+        >
+          {item.items?.map((sub) => (
+            <a
+              key={sub.href}
+              href={sub.href}
+              className="flex items-center justify-between px-1 py-2 text-sm text-[#52525B] hover:text-[#18181B] hover:bg-[#FEF9C3] rounded-lg transition-colors"
+            >
+              {sub.label}
+            </a>
+          ))}
+        </motion.div>
+      )}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Mobile drawer                                                      */
+/* ------------------------------------------------------------------ */
+function MobileDrawer({
+  isOpen,
+  closeMenu,
+  openDropdowns,
+  toggleDropdown,
+}: {
+  isOpen: boolean;
+  closeMenu: () => void;
+  openDropdowns: string[];
+  toggleDropdown: (id: string) => void;
+}) {
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Navigation menu"
+      className="fixed inset-0 z-[60] bg-[#18181B]/60 backdrop-blur-sm flex items-start justify-end"
+      onClick={closeMenu}
+    >
+      <motion.div
+        initial={{ x: "100%" }}
+        animate={{ x: 0 }}
+        exit={{ x: "100%" }}
+        transition={{ type: "spring", stiffness: 320, damping: 30 }}
+        onClick={(e) => e.stopPropagation()}
+        className="fixed right-0 top-0 z-[61] h-full w-[85vw] max-w-xs bg-white shadow-2xl flex flex-col overflow-y-auto"
+      >
+        <div className="flex items-center justify-between pb-4 border-b border-[#E4E4E7]">
+          <div className="flex items-center gap-2">
+            <div className="h-8 w-8 rounded-xl bg-[#FACC15] flex items-center justify-center text-[#18181B] font-bold">
+              <Car className="h-4.5 w-4.5 stroke-[2.2]" />
+            </div>
+            <span className="font-extrabold text-sm text-[#18181B] tracking-tight">{SITE_CONFIG.name}</span>
+          </div>
+          <button
+            onClick={closeMenu}
+            aria-label="Close menu"
+            className="h-9 w-9 flex items-center justify-center rounded-lg text-[#71717A] hover:bg-[#F4F4F5] hover:text-[#18181B] active:scale-95"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        <nav className="mt-4 flex flex-col space-y-1">
+          {NAV_LINKS.map((item) =>
+            item.items ? (
+              <MobileAccordionItem
+                key={item.href}
+                item={item}
+                isOpen={openDropdowns.includes(item.href)}
+                onToggle={() => toggleDropdown(item.href)}
+              />
+            ) : (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={closeMenu}
+                className="flex items-center justify-between px-3 py-3 rounded-xl text-sm font-semibold text-[#3F3F46] hover:text-[#18181B] hover:bg-[#FEF9C3] active:bg-[#FEF08A] transition-colors"
+              >
+                <span>{item.label}</span>
+                <ChevronRight className="h-4 w-4 text-[#A1A1AA]" />
+              </a>
+            )
+          )}
+        </nav>
+
+        <div className="mt-auto pt-5 border-t border-[#E4E4E7] space-y-2">
+          <a
+            href={getGeneralWhatsAppUrl()}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={closeMenu}
+            className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm text-white bg-[#25D366] hover:bg-[#20bd5a] transition-all shadow-xs"
+          >
+            <MessageSquare className="h-4 w-4 fill-current" />
+            Chat on WhatsApp
+          </a>
+
+          <CallButton variant="mobile" />
+
+          <p className="text-center text-[11px] text-[#71717A] px-4 pt-1">
+            Austin Town, Neelasandra, Bengaluru 560047
+          </p>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Navbar                                                             */
+/* ------------------------------------------------------------------ */
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [activeSection, setActiveSection] = useState("#hero");
+  const [openMobileDropdowns, setOpenMobileDropdowns] = useState<string[]>([]);
+
+  /* Scroll spy — highlight the section currently in view */
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(`#${entry.target.id}`);
+          }
+        });
+      },
+      { rootMargin: "-14% 0% -78% 0%", threshold: 0 }
+    );
+
+    document.querySelectorAll("section[id]").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 15);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 15);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Lock body scroll when mobile menu is open
+  /* Lock body scroll when mobile drawer is open */
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = "hidden";
@@ -45,35 +356,36 @@ export function Navbar() {
       document.body.style.overflow = "";
       document.body.style.touchAction = "";
     }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = "";
       document.body.style.touchAction = "";
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [mobileMenuOpen]);
 
-  // Handle escape key
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && mobileMenuOpen) {
-        setMobileMenuOpen(false);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [mobileMenuOpen]);
+  const toggleMobileDropdown = (href: string) => {
+    setOpenMobileDropdowns((prev) =>
+      prev.includes(href) ? prev.filter((id) => id !== href) : [...prev, href]
+    );
+  };
 
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 w-full transition-all duration-200 border-b",
+        "sticky top-0 z-50 w-full transition-all duration-300 border-b",
         isScrolled
-          ? "bg-white/95 backdrop-blur-md shadow-xs border-[#E4E4E7]"
-          : "bg-[#FAFAF7]/95 backdrop-blur-xs border-transparent"
+          ? "bg-white/95 backdrop-blur-md shadow-sm border-[#E4E4E7]"
+          : "bg-[#FAFAF7]/95 backdrop-blur border-transparent"
       )}
     >
-      <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 sm:h-20 items-center justify-between gap-2">
-          {/* Brand Logo / Wordmark */}
+          {/* Brand / Wordmark */}
           <Link
             href="#hero"
             className="flex items-center gap-2 sm:gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAB308] rounded-xl p-1 min-w-0"
@@ -92,45 +404,31 @@ export function Navbar() {
             </div>
           </Link>
 
-          {/* Desktop Navigation Links */}
+          {/* Desktop navigation */}
           <nav
             aria-label="Main Navigation"
-            className="hidden lg:flex items-center gap-1 text-sm font-medium text-[#52525B]"
+            className="hidden lg:flex items-center gap-0.5 text-sm font-medium text-[#52525B]"
           >
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="px-3.5 py-2 rounded-lg hover:text-[#18181B] hover:bg-black/[0.04] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAB308]"
-              >
-                {link.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((item) =>
+              item.items ? (
+                <DesktopDropdown key={item.href} item={item} />
+              ) : (
+                <DesktopLink
+                  key={item.href}
+                  item={item}
+                  isActive={activeSection === item.href}
+                />
+              )
+            )}
           </nav>
 
-          {/* Desktop Quick Actions */}
+          {/* Desktop quick actions */}
           <div className="hidden sm:flex items-center gap-3">
-            <a
-              href={`tel:${SITE_CONFIG.contact.phoneClean}`}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold text-[#18181B] bg-white border border-[#E4E4E7] hover:border-[#D4D4D8] hover:bg-[#F4F4F5] transition-all shadow-2xs"
-            >
-              <Phone className="h-4 w-4 text-[#CA8A04]" />
-              <span className="hidden xl:inline">{SITE_CONFIG.contact.phone}</span>
-              <span className="xl:hidden">Call</span>
-            </a>
-
-            <a
-              href={getGeneralWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold text-[#18181B] bg-[#FACC15] hover:bg-[#EAB308] transition-all shadow-xs hover:shadow-sm transform active:scale-98"
-            >
-              <MessageSquare className="h-4 w-4 fill-current" />
-              <span>WhatsApp</span>
-            </a>
+            <CallButton variant="desktop" />
+            <WhatsAppButton variant="desktop" />
           </div>
 
-          {/* Mobile Actions: WhatsApp CTA + Hamburger */}
+          {/* Mobile actions (WhatsApp + hamburger) */}
           <div className="flex lg:hidden items-center gap-1.5 sm:gap-2">
             <a
               href={getGeneralWhatsAppUrl()}
@@ -155,82 +453,14 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Drawer Portal - rendered directly on body with top z-index */}
-      {mounted &&
-        mobileMenuOpen &&
-        createPortal(
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Navigation menu"
-            className="fixed inset-0 z-[9999] bg-[#18181B]/70 backdrop-blur-xs flex justify-end"
-            onClick={() => setMobileMenuOpen(false)}
-          >
-            <div
-              className="w-[85vw] max-w-xs bg-white h-full shadow-2xl p-5 flex flex-col justify-between overflow-y-auto"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div>
-                <div className="flex items-center justify-between pb-3.5 border-b border-[#E4E4E7]">
-                  <div className="flex items-center gap-2">
-                    <div className="h-7 w-7 rounded-lg bg-[#FACC15] flex items-center justify-center text-[#18181B] font-bold">
-                      <Car className="h-4 w-4 stroke-[2.2]" />
-                    </div>
-                    <span className="font-extrabold text-sm text-[#18181B]">Navigation</span>
-                  </div>
-                  <button
-                    onClick={() => setMobileMenuOpen(false)}
-                    type="button"
-                    aria-label="Close menu"
-                    className="h-9 w-9 flex items-center justify-center rounded-lg text-[#71717A] hover:bg-[#F4F4F5] hover:text-[#18181B] active:scale-95"
-                  >
-                    <X className="h-5 w-5" />
-                  </button>
-                </div>
-
-                <nav className="mt-3 flex flex-col space-y-1">
-                  {NAV_LINKS.map((link) => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="flex items-center justify-between px-3 py-3 rounded-xl text-sm font-semibold text-[#3F3F46] hover:text-[#18181B] hover:bg-[#FEF9C3] active:bg-[#FEF08A] transition-colors"
-                    >
-                      <span>{link.label}</span>
-                      <ChevronRight className="h-4 w-4 text-[#A1A1AA]" />
-                    </a>
-                  ))}
-                </nav>
-              </div>
-
-              <div className="pt-5 border-t border-[#E4E4E7] space-y-2.5">
-                <a
-                  href={getGeneralWhatsAppUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm text-white bg-[#25D366] hover:bg-[#20bd5a] transition-all shadow-xs"
-                >
-                  <MessageSquare className="h-4 w-4 fill-current" />
-                  Chat on WhatsApp
-                </a>
-
-                <a
-                  href={`tel:${SITE_CONFIG.contact.phoneClean}`}
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-sm text-[#18181B] bg-[#FAFAF7] border border-[#E4E4E7] hover:bg-[#F4F4F5] transition-all"
-                >
-                  <Phone className="h-4 w-4 text-[#CA8A04]" />
-                  Call {SITE_CONFIG.contact.phone}
-                </a>
-
-                <p className="text-center text-[11px] text-[#71717A] pt-1">
-                  Austin Town, Neelasandra, Bengaluru 560047
-                </p>
-              </div>
-            </div>
-          </div>,
-          document.body
-        )}
+      {mounted && mobileMenuOpen && (
+        <MobileDrawer
+          isOpen={mobileMenuOpen}
+          closeMenu={() => setMobileMenuOpen(false)}
+          openDropdowns={openMobileDropdowns}
+          toggleDropdown={toggleMobileDropdown}
+        />
+      )}
     </header>
   );
 }
