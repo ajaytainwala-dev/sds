@@ -14,15 +14,18 @@ function getSplashViewed() {
   return sessionStorage.getItem(SPLASH_KEY) === "true";
 }
 
+/** Assume not viewed on the server so first-time visitors still get the splash after hydration. */
 function getServerSnapshot() {
-  return true;
+  return false;
 }
 
 export function SplashScreen() {
   const reduceMotion = useReducedMotion();
   const alreadyViewed = useSyncExternalStore(subscribe, getSplashViewed, getServerSnapshot);
-  const [loading, setLoading] = useState(!alreadyViewed);
+  const [dismissed, setDismissed] = useState(false);
   const [progress, setProgress] = useState(0);
+
+  const loading = !alreadyViewed && !dismissed;
 
   useEffect(() => {
     if (!loading) return;
@@ -30,7 +33,7 @@ export function SplashScreen() {
     if (reduceMotion) {
       const t = setTimeout(() => {
         sessionStorage.setItem(SPLASH_KEY, "true");
-        setLoading(false);
+        setDismissed(true);
       }, 400);
       return () => clearTimeout(t);
     }
@@ -42,7 +45,7 @@ export function SplashScreen() {
           clearInterval(interval);
           setTimeout(() => {
             sessionStorage.setItem(SPLASH_KEY, "true");
-            setLoading(false);
+            setDismissed(true);
           }, 180);
           return 100;
         }
@@ -55,7 +58,7 @@ export function SplashScreen() {
 
   const handleSkip = () => {
     sessionStorage.setItem(SPLASH_KEY, "true");
-    setLoading(false);
+    setDismissed(true);
   };
 
   return (
