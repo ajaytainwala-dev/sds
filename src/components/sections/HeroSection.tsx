@@ -29,7 +29,7 @@ export function HeroSection() {
               className="inline-flex items-center gap-1.5 self-start px-3 py-1.5 rounded-full bg-[#FEF9C3] border border-[#FEF08A] text-[#854D0E] text-xs font-bold mb-4 sm:mb-6 shadow-2xs max-w-full"
             >
               <MapPin className="h-3.5 w-3.5 text-[#EAB308] shrink-0" />
-              <span className="truncate">Austin Town, Bengaluru</span>
+              <span className="truncate">Austin Town & Koramangala, Bengaluru</span>
               <span className="h-1 w-1 rounded-full bg-[#EAB308] shrink-0" />
               <span className="truncate">Learner to Pro Driver</span>
             </motion.div>
@@ -63,7 +63,7 @@ export function HeroSection() {
               <strong className="font-semibold text-[#18181B]">
                 Sridhar Motor Driving School
               </strong>
-              , Austin Town, Bengaluru. Master clutch control, slope starts, reverse parking, and bumper-to-bumper city traffic safely.
+              , with branches in Austin Town and Koramangala, Bengaluru. Master clutch control, slope starts, reverse parking, and bumper-to-bumper city traffic safely.
             </motion.p>
 
             {/* Action Buttons */}
@@ -148,7 +148,7 @@ export function HeroSection() {
               {/* Main photograph */}
               <div className="relative aspect-4/3 sm:aspect-5/4 rounded-2xl overflow-hidden bg-white border-2 border-white shadow-lg">
                 <Image
-                  src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=80"
+                  src="/Car_Sideview.png"
                   alt="Student learning car driving with instructor guidance on city roads"
                   fill
                   priority
@@ -156,29 +156,27 @@ export function HeroSection() {
                   className="object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-3 right-3 text-white">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#FACC15]">
+                <div className="absolute bottom-4 left-4 text-white">
+                  <span className="inline-block px-2.5 py-0.5 rounded bg-[#FACC15]/20 text-[#FACC15] text-[10px] sm:text-xs font-bold uppercase tracking-wider">
                     Behind The Wheel
                   </span>
-                  <p className="text-xs sm:text-sm font-semibold drop-shadow-sm mt-0.5">
+                  <p className="text-xs sm:text-sm font-semibold drop-shadow-sm mt-1.5 leading-tight max-w-[220px]">
                     Practical road instruction tailored for Bengaluru conditions
                   </p>
                 </div>
               </div>
 
-              {/* Inset feature card that does NOT overflow on mobile */}
-              <div className="mt-3 sm:absolute sm:-bottom-6 sm:-left-6 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl shadow-md border border-[#E4E4E7] sm:max-w-64">
-                <div className="flex items-center gap-3">
-                  <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-xl bg-[#FACC15] flex items-center justify-center text-[#18181B] shrink-0 font-bold">
-                    <Check className="h-4 w-4 stroke-[3]" />
+              {/* Batches info card — sits clearly below the image, no overlap */}
+              <div className="mt-4 flex items-center gap-3 px-2 sm:px-0 bg-white/90 backdrop-blur-md p-3 sm:p-3.5 rounded-2xl shadow-md border border-[#E4E4E7]">
+                <div className="h-8 w-8 sm:h-9 sm:w-9 rounded-xl bg-[#FACC15] flex items-center justify-center text-[#18181B] shrink-0 font-bold">
+                  <Check className="h-4 w-4 stroke-[3]" />
+                </div>
+                <div className="flex flex-col">
+                  <div className="text-xs sm:text-sm font-bold text-[#18181B] leading-tight">
+                    Daily Batches Open
                   </div>
-                  <div>
-                    <div className="text-xs font-bold text-[#18181B]">
-                      Daily Batches Open
-                    </div>
-                    <div className="text-[11px] text-[#52525B]">
-                      Austin Town & Neelasandra
-                    </div>
+                  <div className="text-[10px] sm:text-xs text-[#52525B]">
+                    Austin Town &amp; Koramangala
                   </div>
                 </div>
               </div>

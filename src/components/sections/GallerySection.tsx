@@ -83,7 +83,7 @@ export function GallerySection() {
                   alt={item.title}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transform group-hover:scale-105 transition-transform duration-500"
+                  className="object-contain"
                 />
                 <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                   <div className="h-10 w-10 rounded-full bg-white/90 text-[#18181B] flex items-center justify-center shadow-md">

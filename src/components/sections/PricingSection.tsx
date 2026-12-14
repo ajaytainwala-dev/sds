@@ -153,7 +153,7 @@ export function PricingSection() {
                   <span className="flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#F4F4F5] text-[#52525B] mt-0.5">
                     <Check className="h-3 w-3 stroke-[3]" />
                   </span>
-                  <span>Steep slope & flyover stopping and restarting</span>
+                  <span>Steep incline & hill start practice</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#F4F4F5] text-[#52525B] mt-0.5">
@@ -190,26 +190,26 @@ export function PricingSection() {
             </div>
           </div>
 
-          {/* Package 3: Two-Wheeler / Scooter */}
+          {/* Package 3: Two-Wheeler Licence Assistance */}
           <div className="flex flex-col justify-between rounded-3xl bg-white border border-[#E4E4E7] p-5 sm:p-7 shadow-xs hover:border-[#D4D4D8] transition-all">
             <div>
               <div className="text-xs font-bold uppercase tracking-wider text-[#71717A] mb-2">
-                2-Wheeler Training
+                2-Wheeler Licence Assistance
               </div>
               <h3 className="text-xl sm:text-2xl font-black text-[#18181B] mb-2">
                 Scooter & Motorcycle
               </h3>
               <p className="text-sm text-[#52525B] mb-6">
-                Master low-speed balance, progressive braking, and city road craft on geared bikes or gearless scooters.
+                End-to-end RTO licence process support—Learner Licence (LLR) documentation, test-slot booking, and riding-test preparation.
               </p>
 
               <div className="p-3.5 sm:p-4 rounded-2xl bg-[#FAFAF7] border border-[#E4E4E7] mb-6">
-                <div className="text-xs text-[#71717A] font-semibold uppercase">Fee Structure</div>
+                <div className="text-xs text-[#71717A] font-semibold uppercase">Service Overview</div>
                 <div className="text-lg sm:text-xl font-extrabold text-[#18181B] mt-1">
-                  Enquire for 2-Wheeler Fee
+                  Enquire for Licence Assistance
                 </div>
                 <div className="text-xs text-[#71717A] font-medium mt-1">
-                  10 to 12 days dedicated balance training
+                  Aligned with RTO slot booking
                 </div>
               </div>
 
@@ -218,38 +218,38 @@ export function PricingSection() {
                   <span className="flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#F4F4F5] text-[#52525B] mt-0.5">
                     <Check className="h-3 w-3 stroke-[3]" />
                   </span>
-                  <span><strong>10 to 12 Days</strong> structured training</span>
+                  <span><strong>Learner Licence (LLR)</strong> application & document checklist</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#F4F4F5] text-[#52525B] mt-0.5">
                     <Check className="h-3 w-3 stroke-[3]" />
                   </span>
-                  <span>Figure-8 balance and tight turn maneuvers</span>
+                  <span>Road signs and two-wheeler traffic rules briefing</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#F4F4F5] text-[#52525B] mt-0.5">
                     <Check className="h-3 w-3 stroke-[3]" />
                   </span>
-                  <span>Dual brake modulation (avoid skidding)</span>
+                  <span>Sarathi Parivahan portal test-slot booking support</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#F4F4F5] text-[#52525B] mt-0.5">
                     <Check className="h-3 w-3 stroke-[3]" />
                   </span>
-                  <span>Incline starting without rollback</span>
+                  <span>RTO two-wheeler test-track layout orientation</span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-[#F4F4F5] text-[#52525B] mt-0.5">
                     <Check className="h-3 w-3 stroke-[3]" />
                   </span>
-                  <span>RTO 2-wheeler test track orientation</span>
+                  <span>Pre-test vehicle check and documentation review</span>
                 </li>
               </ul>
             </div>
 
             <div className="space-y-2.5 pt-4 border-t border-[#E4E4E7]">
               <a
-                href={getCourseWhatsAppUrl("Two-Wheeler Scooter & Motorcycle Training")}
+                href={getCourseWhatsAppUrl("Two-Wheeler Licence Assistance Scooter & Motorcycle")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl font-bold text-[#18181B] bg-[#FAFAF7] hover:bg-[#F4F4F5] border border-[#E4E4E7] transition-colors"
@@ -282,7 +282,7 @@ export function PricingSection() {
             rel="noopener noreferrer"
             className="shrink-0 text-xs font-bold text-[#854D0E] hover:underline"
           >
-            Visit Our Austin Town Office →
+            Visit Our Bengaluru Branches →
           </a>
         </div>
       </div>

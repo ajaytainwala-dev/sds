@@ -11,10 +11,10 @@ export function LocationSection() {
             Physical Location & Directions
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#18181B] tracking-tight">
-            Visit Our Austin Town Office
+            Visit Our Bengaluru Branches
           </h2>
           <p className="mt-3.5 text-base sm:text-lg text-[#52525B]">
-            Easily accessible from Neelasandra, Victoria Layout, Richmond Town, Shanthi Nagar, and central Bengaluru.
+            Train at your nearest centre — Austin Town (Neelasandra) for central Bengaluru, and Koramangala for East Bengaluru.
           </p>
         </div>
 
@@ -91,6 +91,42 @@ export function LocationSection() {
                     </div>
                     <div>
                       <strong className="text-[#18181B]">Sunday:</strong> {SITE_CONFIG.contact.workingHours.sundays}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-8 pt-6 border-t border-[#E4E4E7]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#71717A] block mb-3">
+                Our Two Branches
+              </span>
+              <div className="space-y-3">
+                <div className="flex items-start gap-3 p-3 rounded-2xl bg-white border border-[#E4E4E7]">
+                  <div className="h-8 w-8 rounded-lg bg-[#FEF9C3] flex items-center justify-center text-[#854D0E] shrink-0">
+                    <MapPin className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <div className="text-sm font-bold text-[#18181B]">Austin Town Branch</div>
+                    <div className="text-xs text-[#52525B] leading-relaxed">
+                      Neelasandra Main Road, Bengaluru 560047<br />
+                      <span className="text-[#71717A]">
+                        Serving Victoria Layout, Richmond Town, Shanthi Nagar, Ulsoor &amp; central Bengaluru
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 p-3 rounded-2xl bg-white border border-[#E4E4E7]">
+                  <div className="h-8 w-8 rounded-lg bg-[#FEF9C3] flex items-center justify-center text-[#854D0E] shrink-0">
+                    <MapPin className="h-4 w-4" />
+                  </div>
+                  <div>
+                    <div className="text-sm font-bold text-[#18181B]">Koramangala Branch</div>
+                    <div className="text-xs text-[#52525B] leading-relaxed">
+                      Koramangala, Bengaluru 560034<br />
+                      <span className="text-[#71717A]">
+                        Serving HSR Layout, BTM Layout, Indiranagar, Sarjapur Road &amp; East Bengaluru
+                      </span>
                     </div>
                   </div>
                 </div>

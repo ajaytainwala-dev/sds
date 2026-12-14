@@ -100,7 +100,7 @@ export function Footer() {
                   href="#additional-services"
                   className="hover:text-[#FACC15] transition-colors flex items-center justify-between group"
                 >
-                  <span>Highway & Specialised Practice</span>
+                  <span>City Junction & Roundabout Practice</span>
                   <ArrowUpRight className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </a>
               </li>

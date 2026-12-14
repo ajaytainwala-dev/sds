@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     "Driving School Austin Town",
     "Driving School Bengaluru",
     "Car Driving Classes Austin Town",
-    "Two Wheeler Training Bangalore",
+    "Two Wheeler Licence Assistance Bangalore",
     "Driving License Assistance RTO Bangalore",
     "Learn Car Driving Neelasandra",
     "Refresher Driving Course Bangalore",

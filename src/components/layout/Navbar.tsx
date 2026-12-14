@@ -32,7 +32,7 @@ const NAV_LINKS: NavItem[] = [
     href: "#courses",
     items: [
       { label: "Complete Car Driving (4-Wheeler)", href: "#courses" },
-      { label: "Two-Wheeler Training", href: "#courses" },
+      { label: "Two-Wheeler Licence Assistance", href: "#courses" },
       { label: "Confidence & Refresher Course", href: "#courses" },
       { label: "RTO Licence Assistance", href: "#courses" },
     ],
@@ -390,9 +390,11 @@ export function Navbar() {
             href="#hero"
             className="flex items-center gap-2 sm:gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAB308] rounded-xl p-1 min-w-0"
           >
-            <div className="h-9 w-9 sm:h-11 sm:w-11 rounded-xl bg-[#FACC15] flex items-center justify-center text-[#18181B] shadow-xs group-hover:scale-105 transition-transform shrink-0">
-              <Car className="h-5 w-5 sm:h-6 sm:w-6 stroke-[2.2]" />
-            </div>
+            <img
+              src="/Logo.png"
+              alt="Sridhar Motor Driving School logo"
+              className="h-12 w-12 sm:h-14 sm:w-14 rounded-xl bg-[#FACC15] object-contain shadow-xs group-hover:scale-105 transition-transform shrink-0"
+            />
             <div className="flex flex-col min-w-0">
               <span className="font-extrabold text-sm sm:text-lg text-[#18181B] tracking-tight leading-tight truncate group-hover:text-[#854D0E] transition-colors">
                 {SITE_CONFIG.name}

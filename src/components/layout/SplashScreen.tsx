@@ -225,7 +225,7 @@ export function SplashScreen() {
               </h2>
               <div className="text-xs font-semibold text-[#854D0E] flex items-center justify-center gap-1.5 mt-1">
                 <span className="h-2 w-2 rounded-full bg-[#15803D] animate-ping" />
-                Austin Town, Bengaluru
+                Austin Town & Koramangala, Bengaluru
               </div>
             </div>
 

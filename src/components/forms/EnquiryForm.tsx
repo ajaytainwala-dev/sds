@@ -239,7 +239,7 @@ export function EnquiryForm({ initialCourse }: EnquiryFormProps) {
               <input
                 id="phone"
                 type="tel"
-                placeholder="98450 12345"
+                placeholder="73959 07950"
                 disabled={submitting}
                 {...register("phone")}
                 className={`w-full px-3.5 py-3 text-base sm:text-sm text-[#18181B] placeholder-[#A1A1AA] bg-transparent focus:outline-none ${

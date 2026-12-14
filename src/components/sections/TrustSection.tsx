@@ -22,7 +22,7 @@ export function TrustSection() {
             Your Journey Starts Here: Safe, Calm, and Patient Driving Instruction.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-[#52525B] leading-relaxed">
-            Learning to drive in Bengaluru can feel intimidating with dense traffic, narrow roads, and steep flyovers. At Sridhar Motor Driving School in Austin Town, we focus on helping learners build instinctive vehicle control and road awareness in a calm, supportive environment.
+            Learning to drive in Bengaluru can feel intimidating with dense traffic, narrow roads, and steep inclines. At Sridhar Motor Driving School, with branches in Austin Town and Koramangala, we focus on helping learners build instinctive vehicle control and road awareness in a calm, supportive environment.
           </p>
         </div>
 
@@ -30,13 +30,14 @@ export function TrustSection() {
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Visual Showcase */}
           <div className="lg:col-span-5 relative">
-            <div className="relative aspect-4/3 rounded-2xl overflow-hidden shadow-lg border border-[#E4E4E7]">
+            <div className="relative rounded-2xl overflow-hidden shadow-lg border border-[#E4E4E7]">
               <Image
-                src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1000&q=80"
+                src="/DualControl.png"
                 alt="Instructor explaining vehicle steering and dashboard controls"
-                fill
+                width={1200}
+                height={800}
                 sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
+                className="object-contain"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
               <div className="absolute bottom-4 left-4 right-4 text-white">
@@ -51,8 +52,8 @@ export function TrustSection() {
 
             {/* Note badge */}
             <div className="mt-4 p-4 rounded-xl bg-[#FAFAF7] border border-[#E4E4E7] text-xs text-[#52525B]">
-              <strong className="text-[#18181B] font-semibold">Austin Town Training Base: </strong>
-              Conveniently positioned for learners across Austin Town, Neelasandra, Richmond Town, and Victoria Layout.
+              <strong className="text-[#18181B] font-semibold">Training Bases: </strong>
+              Conveniently serving learners from Austin Town, Neelasandra, Richmond Town, Victoria Layout, and Koramangala (HSR Layout, BTM Layout, Indiranagar, Sarjapur Road).
             </div>
           </div>
 

@@ -21,7 +21,7 @@ export function WhyChooseUsSection() {
     {
       title: "Real Bangalore Road Navigation",
       description:
-        "We move beyond empty grounds into realistic traffic scenarios—junctions, flyovers, roundabouts, and narrow residential lanes.",
+        "We move beyond empty grounds into realistic traffic scenarios—junctions, roundabouts, and narrow residential lanes.",
     },
     {
       title: "Flexible Batch Schedules",
@@ -29,9 +29,9 @@ export function WhyChooseUsSection() {
         "Morning batches start early from 6:00 AM before city rush hour; evening slots run up to 7:30 PM for office-goers and students.",
     },
     {
-      title: "Central Austin Town Location",
+      title: "Two Convenient Bengaluru Branches",
       description:
-        "Centrally located in Austin Town, Neelasandra, easily reachable from Victoria Layout, Richmond Town, Shanthi Nagar, and Ulsoor.",
+        "Train at your nearest centre — Austin Town (Neelasandra) for central Bengaluru, and Koramangala for East Bengaluru. Both branches offer the same patient, 1-on-1 instruction with dual-control vehicles.",
     },
   ];
 
@@ -41,22 +41,22 @@ export function WhyChooseUsSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Column: Visual Showcase */}
           <div className="lg:col-span-5 relative order-2 lg:order-1">
-            <div className="relative aspect-4/5 rounded-3xl overflow-hidden shadow-xl border-4 border-[#FAFAF7]">
+            <div className="relative aspect-4/3 rounded-3xl overflow-hidden shadow-xl border-4 border-[#FAFAF7]">
               <Image
-                src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1000&q=80"
+                src="/Training.png"
                 alt="Driving instructor providing patient one-on-one guidance to student"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
+                className="object-contain"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
               
-              <div className="absolute bottom-6 left-6 right-6 text-white">
+              <div className="absolute bottom-6 left-6 text-white max-w-[45%]">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FACC15] text-[#18181B] text-xs font-bold mb-2">
                   <Sparkles className="h-3.5 w-3.5" />
                   <span>Student-Centered Coaching</span>
                 </div>
-                <h4 className="text-lg font-bold">
+                <h4 className="text-lg font-bold leading-tight">
                   Focusing on defensive habits, not just passing the test.
                 </h4>
                 <p className="text-xs text-[#E4E4E7] mt-1 leading-relaxed">
@@ -65,8 +65,8 @@ export function WhyChooseUsSection() {
               </div>
             </div>
 
-            {/* Floating accent card - safe on mobile */}
-            <div className="mt-4 sm:mt-0 sm:absolute sm:bottom-4 sm:right-4 md:-bottom-6 md:-right-4 bg-[#FEF9C3] p-3.5 sm:p-4 rounded-2xl shadow-md border border-[#FEF08A] max-w-full sm:max-w-56 text-[#713F12]">
+            {/* Beginner Friendly card — sits clearly below the image, no overlap */}
+            <div className="mt-4 bg-[#FEF9C3] p-3.5 sm:p-4 rounded-2xl shadow-md border border-[#FEF08A] text-[#713F12]">
               <div className="flex items-center gap-2 font-bold text-xs">
                 <HeartHandshake className="h-4 w-4 text-[#854D0E]" />
                 <span>Beginner Friendly</span>
@@ -112,7 +112,7 @@ export function WhyChooseUsSection() {
               </a>
               <span className="text-xs text-[#71717A] flex items-center gap-1">
                 <MapPin className="h-3.5 w-3.5 text-[#CA8A04]" />
-                Located in Austin Town, Bengaluru
+                Located in Austin Town & Koramangala, Bengaluru
               </span>
             </div>
           </div>

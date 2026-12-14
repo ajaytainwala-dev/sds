@@ -46,7 +46,7 @@ export const SITE_CONFIG = {
   shortName: "SMDS",
   tagline: "Learn to Drive. Build Confidence for Every Journey.",
   description:
-    "Professional driving lessons, two-wheeler training, and RTO licence assistance in Austin Town, Bengaluru. Patient 1-on-1 instruction focused on defensive driving and real-world urban navigation.",
+    "Professional driving lessons, two-wheeler licence assistance, and RTO licence assistance across Bengaluru — Austin Town and Koramangala branches. Patient 1-on-1 instruction focused on defensive driving and real-world urban navigation.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://sridhardrivingschool.in",
   location: {
     streetAddress: "Austin Town, Neelasandra Main Road",
@@ -57,6 +57,30 @@ export const SITE_CONFIG = {
     country: "India",
     fullAddress: "Austin Town, Neelasandra, Bengaluru, Karnataka 560047, India",
     landmark: "Near Austin Town Ground / Neelasandra Post",
+    branches: [
+      {
+        name: "Austin Town Branch",
+        neighborhood: "Austin Town",
+        streetAddress: "Austin Town, Neelasandra Main Road",
+        city: "Bengaluru",
+        state: "Karnataka",
+        postalCode: "560047",
+        landmark: "Near Austin Town Ground / Neelasandra Post",
+        areas: "Victoria Layout, Richmond Town, Shanthi Nagar, Ulsoor, and central Bengaluru",
+        geo: { latitude: 12.9615, longitude: 77.6163 },
+      },
+      {
+        name: "Koramangala Branch",
+        neighborhood: "Koramangala",
+        streetAddress: "Koramangala, Bengaluru",
+        city: "Bengaluru",
+        state: "Karnataka",
+        postalCode: "560034",
+        landmark: "Near Koramangala Club Road",
+        areas: "HSR Layout, BTM Layout, Indiranagar, Sarjapur Road, and East Bengaluru",
+        geo: { latitude: 12.9352, longitude: 77.6245 },
+      },
+    ],
     geo: {
       latitude: 12.9615,
       longitude: 77.6163,
@@ -67,9 +91,9 @@ export const SITE_CONFIG = {
       "https://maps.google.com/maps?q=Austin%20Town%20Bengaluru%20Karnataka%20560047&t=&z=15&ie=UTF8&iwloc=&output=embed",
   },
   contact: {
-    phone: process.env.NEXT_PUBLIC_PHONE_NUMBER || "+91 98450 12345",
-    phoneClean: "919845012345",
-    whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919845012345",
+    phone: process.env.NEXT_PUBLIC_PHONE_NUMBER || "+91 73959 07950",
+    phoneClean: "917395907950",
+    whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "917395907950",
     email: process.env.OWNER_EMAIL || "info@sridhardrivingschool.in",
     workingHours: {
       weekdays: "6:00 AM – 7:30 PM",
@@ -80,15 +104,15 @@ export const SITE_CONFIG = {
   },
   whatsappPrefill: {
     general:
-      "Hello Sridhar Motor Driving School, I would like to enquire about driving training and courses at your Austin Town branch.",
+      "Hello Sridhar Motor Driving School, I would like to enquire about driving training and courses at your Bengaluru branch.",
     course: (courseName: string) =>
-      `Hello Sridhar Motor Driving School, I am interested in enquiring about the "${courseName}" at your Austin Town branch. Please share the batch timings and details.`,
+      `Hello Sridhar Motor Driving School, I am interested in enquiring about the "${courseName}" at your Bengaluru branch. Please share the batch timings and details.`,
     enquirySummary: (name: string, course: string, phone: string) =>
       `Hello Sridhar Motor Driving School, my name is ${name} (Phone: ${phone}). I submitted an enquiry for "${course}" through your website and would like to confirm batch availability.`,
   },
   announcement: {
     enabled: false,
-    message: "New batches starting this week in Austin Town, Bengaluru. Morning & evening slots available.",
+    message: "New batches starting this week at our Austin Town & Koramangala branches. Morning & evening slots available.",
     ctaText: "Enquire Now",
     ctaLink: "#enquiry",
   },
@@ -108,7 +132,7 @@ export const SITE_CONFIG = {
     {
       title: "Bengaluru Road Mastery",
       description:
-        "Practical training covering bumper-to-bumper traffic, flyover inclines, reverse parking, signal discipline, and tight alley navigation.",
+        "Practical training covering bumper-to-bumper traffic, roundabout navigation, reverse parking, signal discipline, and tight alley navigation.",
       icon: "Compass",
     },
     {
@@ -137,8 +161,8 @@ export const SITE_CONFIG = {
         "1-on-1 instructor guidance in dual-control vehicle",
         "Clutch control, biting-point mastery & gear changes",
         "Reverse, parallel, and angle parking training",
-        "Flyover slope stop-and-go practice",
-        "Highway & peak-hour traffic navigation",
+        "Steep incline & hill start practice",
+        "Peak-hour city traffic & junction navigation",
         "RTO driving test route orientation",
       ],
       priceConfirmed: false,
@@ -151,7 +175,7 @@ export const SITE_CONFIG = {
       badge: "For Licence Holders",
       popular: false,
       shortDescription:
-        "Have a driving licence but feel hesitant in Bangalore traffic? Rebuild your road confidence, master tight lane clearance, and conquer flyovers.",
+        "Have a driving licence but feel hesitant in Bangalore traffic? Rebuild your road confidence, master tight lane clearance, and navigate city junctions smoothly.",
       fullDescription:
         "A focused refresher tailored for individuals who already hold a driving licence but haven't driven regularly. We customise each session around your specific pain points—night driving, peak-hour bottlenecks, hill starts, or parallel parking in tight spaces.",
       duration: "7 to 10 Days",
@@ -170,25 +194,26 @@ export const SITE_CONFIG = {
       priceDisplay: "Enquire for Fee Details",
     },
     {
-      id: "two-wheeler-training",
-      title: "Two-Wheeler Training (Scooter & Motorcycle)",
+      id: "two-wheeler-license-assistance",
+      title: "Two-Wheeler Licence Assistance (Scooter & Motorcycle)",
       category: "bike",
-      badge: "Beginner Friendly",
+      badge: "RTO Guidance",
       popular: false,
       shortDescription:
-        "Learn motorcycle or gearless scooter driving with dedicated balance drills, brake moderation, slow-speed maneuvering, and road etiquette.",
+        "End-to-end RTO licence process support for two-wheelers—Learner Licence (LLR) documentation, test-slot booking, and RTO riding-test preparation for scooters and motorcycles.",
       fullDescription:
-        "Step-by-step two-wheeler instruction focusing on safe balance, clutch-throttle coordination on geared motorcycles, and confident handling of automatic gearless scooters in urban traffic.",
-      duration: "10 to 12 Days",
-      sessions: "45-Minute Daily Dedicated Drills",
-      vehicle: "Geared Motorcycle or Gearless Scooter",
-      timing: "Early Morning & Afternoon Slots",
+        "Most riders pick up two-wheeler skills through everyday practice, but the paperwork and RTO test can be confusing. We help you navigate the full licence journey—from Learner Licence (LLR) application and document preparation to booking your riding-test slot and understanding the RTO two-wheeler test-track requirements—so you can apply with confidence and clarity.",
+      duration: "Consultation + Test Prep",
+      sessions: "RTO Process Guidance & Mock Test Runs",
+      vehicle: "Your Own Scooter or Motorcycle",
+      timing: "Aligned with RTO Slot Booking",
       inclusions: [
-        "Low-speed balance and figure-8 maneuver mastery",
-        "Progressive brake modulation (front & rear balance)",
-        "Road safety signals, defensive posture, and blind spots",
-        "Starting on inclines without rolling back",
-        "Pillion rider balance and emergency stops",
+        "Learner Licence (LLR) application & document checklist",
+        "Road signs and two-wheeler traffic rules briefing",
+        "Sarathi Parivahan portal test-slot booking support",
+        "RTO two-wheeler test-track layout ('8' and figure-8) orientation",
+        "Pre-test vehicle check and documentation review",
+        "Note: Final licences are granted solely by Karnataka RTO",
       ],
       priceConfirmed: false,
       priceDisplay: "Enquire for Fee Details",
@@ -233,16 +258,16 @@ export const SITE_CONFIG = {
       ctaLabel: "Enquire About Own-Car Practice",
     },
     {
-      id: "highway-flyover-drill",
-      title: "Highway & Elevated Corridor Driving Drills",
+      id: "city-junction-drill",
+      title: "City Junction & Roundabout Navigation Drills",
       shortDescription:
-        "Specialised training for high-speed cruising, lane switching etiquette, overtaking safety, and toll gate entry on Bengaluru expressways and bypass roads.",
+        "Focused practice for busy city intersections, roundabout entries and exits, signal discipline, and confident lane changes in dense Bengaluru traffic.",
       details: [
-        "Maintaining safe following distance at 60–80 km/h",
+        "Roundabout entry, circulation, and exit etiquette",
         "Correct use of indicators, blind spot head checks, and mirror adjustments",
-        "Flyover slope management and emergency lane safety",
+        "Tight junction clearance and pedestrian-aware stopping",
       ],
-      ctaLabel: "Enquire About Highway Drills",
+      ctaLabel: "Enquire About Junction Drills",
     },
     {
       id: "night-rain-driving",
@@ -275,7 +300,7 @@ export const SITE_CONFIG = {
       title: "Modern Training Car Fleet",
       category: "Fleet & Safety",
       caption: "Dual-control training cars maintained to strict safety standards for city learning.",
-      imageUrl: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1200&q=80",
+      imageUrl: "/Fleet.png",
       aspect: "landscape",
     },
     {
@@ -283,7 +308,7 @@ export const SITE_CONFIG = {
       title: "Steering & Dashboard Mastery",
       category: "Instruction",
       caption: "Step-by-step orientation of automotive controls, mirror calibration, and pedal sensitivity.",
-      imageUrl: "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1200&q=80",
+      imageUrl: "/Dashboard.png",
       aspect: "landscape",
     },
     {
@@ -291,7 +316,7 @@ export const SITE_CONFIG = {
       title: "City Traffic Navigation Practice",
       category: "Real Driving",
       caption: "Real-world experience navigating urban intersections, roundabouts, and busy streets.",
-      imageUrl: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=80",
+      imageUrl: "/Navigation.png",
       aspect: "landscape",
     },
     {
@@ -299,7 +324,7 @@ export const SITE_CONFIG = {
       title: "1-on-1 Patient Coaching",
       category: "Guidance",
       caption: "Dedicated, supportive instructor guidance to help students build natural road confidence.",
-      imageUrl: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1200&q=80",
+      imageUrl: "/Training.png",
       aspect: "portrait",
     },
     {
@@ -307,29 +332,29 @@ export const SITE_CONFIG = {
       title: "Reverse & Parallel Parking Drills",
       category: "Skills",
       caption: "Clear marker techniques to master parking in tight residential and commercial slots.",
-      imageUrl: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80",
+      imageUrl: "/Reverse.png",
       aspect: "landscape",
     },
     {
       id: "g6",
-      title: "Two-Wheeler Balance & Road Craft",
-      category: "Two-Wheeler",
-      caption: "Progressive balance training and throttle moderation for safe city riding.",
-      imageUrl: "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=1200&q=80",
-      aspect: "portrait",
+      title: "Our Training Car",
+      category: "Fleet & Safety",
+      caption: "Well-maintained dual-control training car with patient instructors, ready for safe, confident learning.",
+      imageUrl: "/WhiteCar.png",
+      aspect: "landscape",
     },
   ] as GalleryItem[],
   faqs: [
     {
       question: "What driving courses do you offer at Sridhar Motor Driving School?",
       answer:
-        "We offer comprehensive 4-wheeler (car) training for complete beginners, refresher and confidence-building courses for existing licence holders, two-wheeler training (geared motorcycles and gearless scooters), and RTO driving test preparation and guidance.",
+        "We offer comprehensive 4-wheeler (car) training for complete beginners, refresher and confidence-building courses for existing licence holders, two-wheeler licence process guidance for scooters and motorcycles, and RTO driving test preparation and guidance — available at both our Austin Town and Koramangala branches.",
       category: "Courses",
     },
     {
       question: "How do I enquire about course fees and batch timings?",
       answer:
-        "You can send an enquiry using our website form below, call us directly at our Austin Town contact number, or click the 'Enquire on WhatsApp' button. We will promptly share the current batch openings, slot timings, and detailed fee structure based on your specific vehicle and training requirements.",
+        "You can send an enquiry using our website form below, call us directly at our Bengaluru contact number, or click the 'Enquire on WhatsApp' button. We will promptly share the current batch openings, slot timings, and detailed fee structure based on your specific vehicle and training requirements.",
       category: "Fees & Enrolment",
     },
     {
@@ -357,9 +382,9 @@ export const SITE_CONFIG = {
       category: "Safety",
     },
     {
-      question: "Where are you located in Austin Town, Bengaluru?",
+      question: "Where are you located in Bengaluru?",
       answer:
-        "We are located in Austin Town, Neelasandra, Bengaluru (Karnataka 560047), easily accessible from Victoria Layout, Richmond Town, Shanthi Nagar, Ulsoor, and surrounding central Bengaluru neighbourhoods. Please refer to the location section on this page for directions and map navigation.",
+        "We serve learners from two convenient branches — Austin Town and Koramangala. Our Austin Town centre (Neelasandra) is easily accessible from Victoria Layout, Richmond Town, Shanthi Nagar, Ulsoor, and central Bengaluru. Our Koramangala centre serves HSR Layout, BTM Layout, Indiranagar, Sarjapur Road, and East Bengaluru. Visit the location section for addresses and map directions.",
       category: "Location",
     },
     {
