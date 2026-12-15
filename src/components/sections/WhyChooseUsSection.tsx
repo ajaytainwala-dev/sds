@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { withBasePath } from "@/lib/assets";
 import { CheckCircle, HeartHandshake, MapPin, Sparkles } from "lucide-react";
 
 export function WhyChooseUsSection() {
@@ -43,7 +44,7 @@ export function WhyChooseUsSection() {
           <div className="lg:col-span-5 relative order-2 lg:order-1">
             <div className="relative aspect-4/3 rounded-3xl overflow-hidden shadow-xl border-4 border-[#FAFAF7]">
               <Image
-                src="/Training.png"
+                src={withBasePath("/Training.webp")}
                 alt="Driving instructor providing patient one-on-one guidance to student"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"

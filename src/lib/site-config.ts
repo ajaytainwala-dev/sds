@@ -300,7 +300,7 @@ export const SITE_CONFIG = {
       title: "Modern Training Car Fleet",
       category: "Fleet & Safety",
       caption: "Dual-control training cars maintained to strict safety standards for city learning.",
-      imageUrl: "/Fleet.png",
+      imageUrl: "/Fleet.webp",
       aspect: "landscape",
     },
     {
@@ -308,7 +308,7 @@ export const SITE_CONFIG = {
       title: "Steering & Dashboard Mastery",
       category: "Instruction",
       caption: "Step-by-step orientation of automotive controls, mirror calibration, and pedal sensitivity.",
-      imageUrl: "/Dashboard.png",
+      imageUrl: "/Dashboard.webp",
       aspect: "landscape",
     },
     {
@@ -316,7 +316,7 @@ export const SITE_CONFIG = {
       title: "City Traffic Navigation Practice",
       category: "Real Driving",
       caption: "Real-world experience navigating urban intersections, roundabouts, and busy streets.",
-      imageUrl: "/Navigation.png",
+      imageUrl: "/Navigation.webp",
       aspect: "landscape",
     },
     {
@@ -324,7 +324,7 @@ export const SITE_CONFIG = {
       title: "1-on-1 Patient Coaching",
       category: "Guidance",
       caption: "Dedicated, supportive instructor guidance to help students build natural road confidence.",
-      imageUrl: "/Training.png",
+      imageUrl: "/Training.webp",
       aspect: "portrait",
     },
     {
@@ -332,7 +332,7 @@ export const SITE_CONFIG = {
       title: "Reverse & Parallel Parking Drills",
       category: "Skills",
       caption: "Clear marker techniques to master parking in tight residential and commercial slots.",
-      imageUrl: "/Reverse.png",
+      imageUrl: "/Reverse.webp",
       aspect: "landscape",
     },
     {
@@ -340,7 +340,7 @@ export const SITE_CONFIG = {
       title: "Our Training Car",
       category: "Fleet & Safety",
       caption: "Well-maintained dual-control training car with patient instructors, ready for safe, confident learning.",
-      imageUrl: "/WhiteCar.png",
+      imageUrl: "/WhiteCar.webp",
       aspect: "landscape",
     },
   ] as GalleryItem[],

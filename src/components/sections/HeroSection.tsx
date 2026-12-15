@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { getGeneralWhatsAppUrl } from "@/lib/whatsapp";
+import { withBasePath } from "@/lib/assets";
 import { MessageSquare, ArrowDown, MapPin, ShieldCheck, UserCheck, Clock, Check } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -148,7 +149,7 @@ export function HeroSection() {
               {/* Main photograph */}
               <div className="relative aspect-4/3 sm:aspect-5/4 rounded-2xl overflow-hidden bg-white border-2 border-white shadow-lg">
                 <Image
-                  src="/Car_Sideview.png"
+                  src={withBasePath("/Car_Sideview.webp")}
                   alt="Student learning car driving with instructor guidance on city roads"
                   fill
                   priority
