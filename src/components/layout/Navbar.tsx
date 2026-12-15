@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getGeneralWhatsAppUrl } from "@/lib/whatsapp";
+import { withBasePath } from "@/lib/assets";
 import {
   Menu,
   X,
@@ -389,7 +390,7 @@ export function Navbar() {
             className="flex items-center gap-2 sm:gap-3 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#EAB308] rounded-xl p-1 min-w-0"
           >
             <img
-              src="/Logo.png"
+              src={withBasePath("/Logo.webp")}
               alt="Sridhar Motor Driving School logo"
               className="h-12 w-12 sm:h-14 sm:w-14 rounded-xl bg-[#FACC15] object-contain shadow-xs group-hover:scale-105 transition-transform shrink-0"
             />

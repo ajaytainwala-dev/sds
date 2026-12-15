@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { withBasePath } from "@/lib/assets";
 import { ShieldCheck, UserCheck, Compass, FileCheck2, ArrowRight } from "lucide-react";
 
 export function TrustSection() {
@@ -32,7 +33,7 @@ export function TrustSection() {
           <div className="lg:col-span-5 relative">
             <div className="relative rounded-2xl overflow-hidden shadow-lg border border-[#E4E4E7]">
               <Image
-                src="/DualControl.png"
+                src={withBasePath("/DualControl.webp")}
                 alt="Instructor explaining vehicle steering and dashboard controls"
                 width={1200}
                 height={800}

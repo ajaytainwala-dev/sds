@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { SITE_CONFIG, GalleryItem } from "@/lib/site-config";
+import { withBasePath } from "@/lib/assets";
 import { X, ChevronLeft, ChevronRight, ZoomIn } from "lucide-react";
 
 export function GallerySection() {
@@ -79,7 +80,7 @@ export function GallerySection() {
             >
               <div className="relative aspect-4/3 w-full overflow-hidden bg-[#F4F4F5]">
                 <Image
-                  src={item.imageUrl}
+                  src={withBasePath(item.imageUrl)}
                   alt={item.title}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -162,7 +163,7 @@ export function GallerySection() {
           >
             <div className="relative w-full h-[50vh] sm:h-[60vh] bg-black">
               <Image
-                src={activeItem.imageUrl}
+                src={withBasePath(activeItem.imageUrl)}
                 alt={activeItem.title}
                 fill
                 sizes="(max-width: 1200px) 100vw, 1200px"
