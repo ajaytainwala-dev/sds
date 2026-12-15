@@ -1,8 +1,5 @@
-"use client";
-
 import Image from "next/image";
-import { CheckCircle, HeartHandshake, MapPin } from "lucide-react";
-import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
+import { CheckCircle, HeartHandshake, MapPin, Sparkles } from "lucide-react";
 
 export function WhyChooseUsSection() {
   const points = [
@@ -39,76 +36,85 @@ export function WhyChooseUsSection() {
   ];
 
   return (
-    <section id="why-us" className="py-20 sm:py-28 bg-white border-b border-[var(--border)]">
+    <section id="why-us" className="py-16 sm:py-24 bg-white border-b border-[#E4E4E7]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <Reveal className="lg:col-span-5 relative order-2 lg:order-1" delay={0.05}>
-            <div className="relative aspect-4/3 rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface-muted)]">
+          {/* Left Column: Visual Showcase */}
+          <div className="lg:col-span-5 relative order-2 lg:order-1">
+            <div className="relative aspect-4/3 rounded-3xl overflow-hidden shadow-xl border-4 border-[#FAFAF7]">
               <Image
                 src="/Training.png"
                 alt="Driving instructor providing patient one-on-one guidance to student"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
+                className="object-contain"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+              
+              <div className="absolute bottom-6 left-6 text-white max-w-[45%]">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FACC15] text-[#18181B] text-xs font-bold mb-2">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>Student-Centered Coaching</span>
+                </div>
+                <h4 className="text-lg font-bold leading-tight">
+                  Focusing on defensive habits, not just passing the test.
+                </h4>
+                <p className="text-xs text-[#E4E4E7] mt-1 leading-relaxed">
+                  We prepare you to handle unexpected pedestrian movements, sudden braking, and lane discipline.
+                </p>
+              </div>
             </div>
 
-            <div className="mt-4 bg-[var(--signal-soft)] p-4 rounded-xl border border-[var(--signal)]/30 text-[var(--ink)]">
-              <div className="flex items-center gap-2 font-bold text-sm">
-                <HeartHandshake className="h-4 w-4" />
+            {/* Beginner Friendly card — sits clearly below the image, no overlap */}
+            <div className="mt-4 bg-[#FEF9C3] p-3.5 sm:p-4 rounded-2xl shadow-md border border-[#FEF08A] text-[#713F12]">
+              <div className="flex items-center gap-2 font-bold text-xs">
+                <HeartHandshake className="h-4 w-4 text-[#854D0E]" />
                 <span>Beginner Friendly</span>
               </div>
-              <p className="text-xs mt-1.5 text-[var(--ink-soft)] leading-relaxed">
+              <p className="text-[11px] mt-1 text-[#854D0E] leading-tight">
                 Designed specifically for nervous and first-time drivers.
               </p>
             </div>
-          </Reveal>
+          </div>
 
+          {/* Right Column: Key Pillars */}
           <div className="lg:col-span-7 order-1 lg:order-2">
-            <Reveal>
-              <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[var(--signal-deep)] mb-3">
-                Why Choose Sridhar Motor Driving School
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[var(--ink)] tracking-tight leading-tight text-balance">
-                We teach safe driving habits — not just how to steer.
-              </h2>
-              <p className="mt-4 text-base text-[var(--muted)] leading-relaxed">
-                Driving is a lifelong practical skill. Our training emphasizes
-                situational awareness, smooth clutch engagement, gentle braking,
-                and understanding traffic flow.
-              </p>
-            </Reveal>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FEF9C3] text-[#854D0E] text-xs font-bold uppercase tracking-wider mb-3">
+              Why Choose Sridhar Motor Driving School
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#18181B] tracking-tight leading-tight">
+              We Don&apos;t Just Teach You How to Steer. We Teach You How to Drive Safely.
+            </h2>
+            <p className="mt-4 text-base text-[#52525B] leading-relaxed">
+              Driving is a lifelong practical skill. Our training methodology emphasizes situational awareness, smooth clutch engagement, gentle braking, and understanding traffic flow.
+            </p>
 
-            <Stagger className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4" delay={0.08}>
+            <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
               {points.map((pt, i) => (
-                <StaggerItem key={i}>
-                  <div className="flex items-start gap-3 p-3.5 rounded-xl hover:bg-[var(--background)] transition-colors h-full">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[var(--signal-soft)] text-[var(--ink)] mt-0.5">
-                      <CheckCircle className="h-4 w-4" />
-                    </span>
-                    <div>
-                      <h3 className="text-sm font-bold text-[var(--ink)]">{pt.title}</h3>
-                      <p className="text-xs text-[var(--muted)] leading-relaxed mt-1">
-                        {pt.description}
-                      </p>
-                    </div>
+                <div key={i} className="flex items-start gap-3 p-3.5 rounded-xl hover:bg-[#FAFAF7] transition-colors">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#FEF9C3] text-[#854D0E] mt-0.5">
+                    <CheckCircle className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <h3 className="text-sm font-bold text-[#18181B]">{pt.title}</h3>
+                    <p className="text-xs text-[#52525B] leading-relaxed mt-1">{pt.description}</p>
                   </div>
-                </StaggerItem>
+                </div>
               ))}
-            </Stagger>
+            </div>
 
-            <Reveal className="mt-8 pt-6 border-t border-[var(--border)] flex flex-wrap items-center gap-4" delay={0.1}>
+            <div className="mt-8 pt-6 border-t border-[#F4F4F5] flex flex-wrap items-center gap-4">
               <a
                 href="#enquiry"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[var(--signal)] hover:bg-[var(--signal-deep)] text-[var(--ink)] font-bold text-sm transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#FACC15] hover:bg-[#EAB308] text-[#18181B] font-bold text-sm shadow-xs transition-colors"
               >
-                Book Your Admission Enquiry
+                <span>Book Your Admission Enquiry</span>
               </a>
-              <span className="text-xs text-[var(--muted)] flex items-center gap-1">
-                <MapPin className="h-3.5 w-3.5 text-[var(--signal-deep)]" />
-                Austin Town & Koramangala, Bengaluru
+              <span className="text-xs text-[#71717A] flex items-center gap-1">
+                <MapPin className="h-3.5 w-3.5 text-[#CA8A04]" />
+                Located in Austin Town & Koramangala, Bengaluru
               </span>
-            </Reveal>
+            </div>
           </div>
         </div>
       </div>
