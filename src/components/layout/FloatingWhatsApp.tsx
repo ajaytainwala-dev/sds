@@ -11,12 +11,12 @@ export function FloatingWhatsApp() {
     <div className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2">
       {/* Optional gentle conversation prompt */}
       {showTooltip && (
-        <div className="hidden sm:flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl shadow-lg border border-[var(--border)] text-xs font-medium text-[var(--ink)] animate-fade-in">
+        <div className="hidden sm:flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl shadow-lg border border-[#E4E4E7] text-xs font-medium text-[#18181B] animate-fade-in">
           <span>Need driving course details? Chat with us!</span>
           <button
             onClick={() => setShowTooltip(false)}
             aria-label="Dismiss WhatsApp hint"
-            className="text-[var(--muted)] hover:text-[var(--ink)] p-0.5"
+            className="text-[#71717A] hover:text-[#18181B] p-0.5"
           >
             <X className="h-3 w-3" />
           </button>

@@ -1,28 +1,27 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Sora } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { getLocalBusinessSchema } from "@/lib/seo";
-import { AnnouncementStrip } from "@/components/layout/AnnouncementStrip";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { SplashScreen } from "@/components/layout/SplashScreen";
 
-const displayFont = Sora({
-  variable: "--font-sora",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
   display: "swap",
 });
 
-const bodyFont = Figtree({
-  variable: "--font-figtree",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#F5C400",
+  themeColor: "#FACC15",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -94,7 +93,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${displayFont.variable} ${bodyFont.variable} scroll-smooth antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} scroll-smooth antialiased`}
     >
       <head>
         <script
@@ -102,8 +101,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--ink)] selection:bg-[var(--signal)] selection:text-[var(--ink)]">
-        <AnnouncementStrip />
+      <body className="min-h-screen flex flex-col bg-[#FAFAF7] text-[#18181B] selection:bg-[#FACC15] selection:text-[#18181B]">
         <SplashScreen />
         <Navbar />
         <div className="flex-1">{children}</div>
